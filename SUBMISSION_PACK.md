@@ -84,7 +84,28 @@ own Jira site and use it immediately. Runtime `nodejs24.x`.
 - Bonus: **Best Agents** (Forge app using the `rovo:agent` module
   with four reusable `action` modules other agents can invoke).
 
-## 7. Human eyeball checklist — before submitting
+## 8. Additional info answers (filled 7 Dec 2026 evening)
+
+- Country of Residence: China. Province: N/A.
+- Project start date: 2026-12-06. New project (nothing before 27 Oct 2026).
+- Track choice: BlockerRadar lives inside Jira and serves software
+  teams directly (team leads, scrum masters, release managers).
+- Forge experience: CLI deploy/install, Rovo agent + action modules and
+  @forge/api worked well; struggled with the no-Rovo Bundle site trap,
+  the Agile API 401 (rewrote sprint health JQL-only), the route()
+  query-string trap, and one-demo-site-per-account.
+- AI tools: Muse (Meta's AI agent) as development assistant; the app
+  itself is a Rovo agent.
+- Hackathon helped develop new skills: A lot. Likely to use Forge again.
+- Eligibility attestations: all three confirmed true (age of majority,
+  36; China eligible per the verified rules; not a Promoter employee).
+- Rules + Devpost ToS agreement checked; "Submit project" clicked.
+- Draft URL: https://devpost.com/submit-to/31572-codegeist-2026-build-with-context-ship-with-confidence/manage/submissions/1339245-blockerradar/project-overview
+- App ID confirmed: 9275c12a-1f5b-48aa-8389-b6b6b4d4cfe6 (matches manifest).
+- **SUBMITTED 7 Dec 2026 19:06.** Public page:
+  https://devpost.com/software/blockerradar-c2fdqv (verified live).
+  Editable until 22 Dec 2026 12:00 PT. Judging 5 Jan–3 Feb 2027,
+  winners ~15 Feb 2027.
 
 1. Video URL is the PUBLIC YouTube link; open it logged out and
    confirm it plays.

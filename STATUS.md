@@ -184,9 +184,18 @@ closed-sprint test.)
 - **Video FIXED and VERIFIED 7 Dec 18:54:** re-rendered (115.0 s,
   1,174,627 bytes); both fixed frames clean ("PLAT-31 Marketing…",
   "BR-3 Gateway…"). Committed to the repo (e8f1784: render script +
-  mp4 + manifest 2.4.0). **YouTube upload RUNNING (Mac browser):**
-  public video on the Rock Macro channel, title/description as written.
-  Devpost submission (step 11) follows once the URL is back.
+  mp4 + manifest 2.4.0). **YouTube upload DONE 7 Dec 18:54–18:56:**
+  PUBLIC video https://www.youtube.com/watch?v=L2ZwGLZNYo8 (1:56),
+  verified playable logged-out via oEmbed (author Rock Macro).
+- **Step 11 Devpost submission — SUBMITTED 7 Dec 19:06 (Mac browser):**
+  banner "Project submitted! Continue to edit your project until the
+  hackathon deadline: December 22, 2026 at 03:00pm EST." Public page
+  https://devpost.com/software/blockerradar-c2fdqv — independently
+  verified via a fresh page read (video embedded, full description,
+  repo link, "Published: 2026-12-07"). Solo entry, category Apps for
+  Software Teams, bonus Best Agents. Editable until the deadline.
+  Settlement: judging 5 Jan–3 Feb 2027, winners ~15 Feb 2027; if not
+  among the 33 cash places, the line closes at $0.
 - **Proactive check 7 Dec ~16:50 (no message sent — the approval widget
   from 16:40 is still in front of the user, only minutes old):** site
   reachable again (200 in ~1.1 s); Forge CLI local commands work, but
