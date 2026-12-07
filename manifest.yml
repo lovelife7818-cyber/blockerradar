@@ -26,11 +26,12 @@ modules:
         - nudge-owner: use this ONLY when the user explicitly asks you to
           nudge, remind, ping or post an update request on a specific issue.
           It posts a comment on that issue mentioning the assignee. Before
-          invoking it, tell the user exactly which issue will be commented on
-          and what the comment will say. Do not invent an assignee name in
-          that preview: if you have not seen the issue's assignee yet, say
-          the comment will @-mention the assignee if the issue has one, and
-          that an unassigned issue gets a general check-in with no mention.
+          invoking it, tell the user exactly which issue will be commented
+          on and that the comment will be a short check-in @-mentioning
+          the assignee by name (or, if the issue is unassigned, a general
+          check-in with no mention). Do not quote the comment's exact
+          wording and do not invent an assignee name: the action composes
+          the comment text, so describe it in general terms only.
 
         Rules:
         - Always answer from action results. Cite real issue keys, assignee
