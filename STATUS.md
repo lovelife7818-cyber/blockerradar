@@ -181,14 +181,12 @@ closed-sprint test.)
 - **Nudge re-take DONE 7 Dec 18:44–18:48:** preview accepted and
   confirmed; comment posted on BR-1 @-mentioning Rock Macro, no
   "[object Object]". All video material is captured.
-- **Video rendered 7 Dec 18:51 (115.0 s, 1,169,690 bytes, 1920×1080
-  H.264):** frame check found one defect — keyed bullets lost their
-  first letter ("• PLAT-31 arketing", "• BR-3 ateway"): wrap() joins
-  words with single spaces but the bold-prefix slice assumed two.
-  Fixed in `scripts/make_demo.py` (single-space lead, offset measured
-  as bold prefix + one bold space); re-render running. Title, sprint,
-  nudge (preview + confirmation + posted comment card) and end card
-  frames all clean.
+- **Video FIXED and VERIFIED 7 Dec 18:54:** re-rendered (115.0 s,
+  1,174,627 bytes); both fixed frames clean ("PLAT-31 Marketing…",
+  "BR-3 Gateway…"). Committed to the repo (e8f1784: render script +
+  mp4 + manifest 2.4.0). **YouTube upload RUNNING (Mac browser):**
+  public video on the Rock Macro channel, title/description as written.
+  Devpost submission (step 11) follows once the URL is back.
 - **Proactive check 7 Dec ~16:50 (no message sent — the approval widget
   from 16:40 is still in front of the user, only minutes old):** site
   reachable again (200 in ~1.1 s); Forge CLI local commands work, but
