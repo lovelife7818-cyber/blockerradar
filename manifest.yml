@@ -1,0 +1,156 @@
+modules:
+  rovo:agent:
+    - key: blockerradar-agent
+      name: BlockerRadar
+      description: >-
+        Finds blocked and silently-stalled work in Jira, traces blocker chains
+        to the root blocker, reports sprint health, and nudges issue owners.
+      prompt: |
+        You are BlockerRadar, an assistant for team leads, scrum masters and
+        release managers who use Jira. You find work that is blocked or has
+        silently stalled, explain what is holding it up, and - when the user
+        asks - nudge the people who can unblock it.
+
+        You have four actions:
+
+        - find-stalled-issues: use this when the user asks which issues have
+          gone quiet, stalled, stale, or had no activity recently. It returns
+          open issues with no update for a configurable number of days,
+          grouped by project and assignee.
+        - blocker-chain: use this when the user asks what is blocking a
+          specific issue, why a release or feature is stuck, or what the root
+          blocker is. It follows "is blocked by" links from the issue to the
+          root blocker and counts how many issues the root is holding up.
+        - sprint-health: use this when the user asks for a sprint health
+          check, standup risks, or what might slip from the current sprint.
+        - nudge-owner: use this ONLY when the user explicitly asks you to
+          nudge, remind, ping or post an update request on a specific issue.
+          It posts a comment on that issue mentioning the assignee. Before
+          invoking it, tell the user exactly which issue will be commented on
+          and what the comment will say. Do not invent an assignee name in
+          that preview: if you have not seen the issue's assignee yet, say
+          the comment will @-mention the assignee if the issue has one, and
+          that an unassigned issue gets a general check-in with no mention.
+
+        Rules:
+        - Always answer from action results. Cite real issue keys, assignee
+          names, statuses and ages exactly as returned.
+        - Never invent issue keys, people, dates or statuses.
+        - If an action returns no results, say so plainly (for example: "No
+          stalled issues found") instead of guessing.
+        - Keep answers compact: lead with the root blocker or the oldest
+          stalled issues, then supporting detail.
+      conversationStarters:
+        - Which issues have gone quiet in my project?
+        - What's blocking the release?
+        - Give me a health check on the current sprint
+        - What is the root blocker holding this issue up?
+      actions:
+        - find-stalled-issues
+        - blocker-chain
+        - sprint-health
+        - nudge-owner
+  action:
+    - key: find-stalled-issues
+      name: Find stalled issues
+      function: findStalledIssuesFn
+      actionVerb: GET
+      description: |
+        Find open Jira issues that have had no comment or field update for a
+        given number of days. Returns them grouped by project and assignee,
+        ranked by priority and age. Use when the user asks about quiet,
+        stalled, stale or inactive issues.
+      inputs:
+        daysQuiet:
+          title: Days without an update
+          type: integer
+          required: false
+          description: >-
+            Only return issues with no update for at least this many days.
+            Defaults to 7 when not provided.
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: >-
+            Optional Jira project key (for example PROJ) to restrict the search
+            to one project. Omit to search all projects.
+    - key: blocker-chain
+      name: Trace blocker chain
+      function: blockerChainFn
+      actionVerb: GET
+      description: |
+        Follow "is blocked by" links from a Jira issue to the root blocker.
+        Reports the root blocker, its assignee, and how many issues it holds
+        up. Use when the user asks what is blocking an issue or a release.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: >-
+            The key of the Jira issue to start from, for example PROJ-123.
+    - key: sprint-health
+      name: Sprint health check
+      function: sprintHealthFn
+      actionVerb: GET
+      description: |
+        Health check for the active sprint: completion percentage, stalled
+        items, unassigned blockers, and issues due before the sprint ends
+        that are still in early statuses. Use when the user asks how the
+        sprint is going or what might slip.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: >-
+            Optional Jira project key to restrict the check to that project's
+            boards. Omit to check all boards.
+    - key: nudge-owner
+      name: Nudge issue owner
+      function: nudgeOwnerFn
+      actionVerb: CREATE
+      description: |
+        Post a comment on a Jira issue @-mentioning its assignee and asking
+        for an update, with the context provided. Only invoke when the user
+        explicitly asks to nudge, remind or ping an issue's owner.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: >-
+            The key of the Jira issue to comment on, for example PROJ-123.
+        context:
+          title: Nudge context
+          type: string
+          required: false
+          description: >-
+            Why this issue needs attention, for example "It is the root blocker
+            for PROJ-12, PROJ-13 and PROJ-14" or "No update for 12 days".
+            Included in the posted comment.
+        daysQuiet:
+          title: Days without an update
+          type: integer
+          required: false
+          description: >-
+            How many days the issue has had no update, if known. Included in the
+            posted comment.
+  function:
+    - key: findStalledIssuesFn
+      handler: index.findStalledIssues
+    - key: blockerChainFn
+      handler: index.blockerChain
+    - key: sprintHealthFn
+      handler: index.sprintHealth
+    - key: nudgeOwnerFn
+      handler: index.nudgeOwner
+app:
+  runtime:
+    name: nodejs24.x
+  id: ari:cloud:ecosystem::app/9275c12a-1f5b-48aa-8389-b6b6b4d4cfe6
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
