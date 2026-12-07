@@ -170,11 +170,15 @@ closed-sprint test.)
   Fixed by a prompt sentence (never invent an assignee name in the
   preview); redeployed to development as 2.3.0. The fix will be verified
   in the demo-video take (the nudge preview is on screen there).
-- **Step 9 production: DEPLOYED 7 Dec evening** (production version
-  2.0.0, same code as dev 2.3.0). Sharing/installation link: Mac browser
-  task running in the developer console. The app has no licence in its
-  manifest and no Marketplace submission, so the installation-link trap
-  does not apply.
+- **Step 9 sharing — DONE 7 Dec 18:13–18:16 (Mac browser):** Distribution
+  is now "Sharing with anyone". Installation link (Jira):
+  https://developer.atlassian.com/console/install/9275c12a-1f5b-48aa-8389-b6b6b4d4cfe6?signature=AYABeMu8HVtOtjG8PRln%2B%2FBYZLwAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBjWs1tjkX1clRNdyTTm%2B7fQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDH2SWD%2BS7yfLs1zyIQIBEIA7OWAy2Nd8YgAyazyeXr3WqbSsJUdbb%2BU7Coxb%2B3JRcRI%2F9aGO67pbacfVNtbY910hvffyVXin0vMBkl8AB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgFrd%2FZEeXr9YRqkv5g3utsZAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMwIIKHqZszJozkNoaAgEQgDuHGbo%2BzLpYjfmwv9kHd9Ip4vefs%2FcdONPMmTn67ndAIV8PzItM%2FwGt9Z%2FHNc93x59qej9amUrnvJok%2BgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEARu7RaPTjY7nvvD8GMlCn6MAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzC7ba8Taak57cJ190CARCAO5dOoSL5awE%2FE6EzetaB0tD5qstnPQOLFlcIt951pzZ9fhpJcgcI5N15E3s0PWHcpxeYqSg8jdU5Q%2BH2AgAAAAAMAAAQAAAAAAAAAAAAAAAAAHq%2FeCollWwFh4olsGRosWf%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJwnSL1Twkc4047L2ZsREi7cSgpdW8rrBHj9j65NxMpsyNgNk8Zg2Fk6OqhMPrWho38CHJhuaTapXPaR6QqL6ZW9iI%3D&product=jira
+  (also in README.md). No Marketplace listing, no licence added.
+- **Clean-install verification RUNNING (Mac browser):** install from the
+  link onto the demo site, confirm the production agent answers, then
+  uninstall ONLY the production install (version 2.0.0) so the demo site
+  keeps just the development install (2.3.0) for the video — the link
+  stays valid for judges regardless.
 - **Proactive check 7 Dec ~16:50 (no message sent — the approval widget
   from 16:40 is still in front of the user, only minutes old):** site
   reachable again (200 in ~1.1 s); Forge CLI local commands work, but
